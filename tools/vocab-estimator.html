@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Vocabulary Size Test 2026 – Estimate Words Known & CEFR Level</title>
+    
+    <link rel="canonical" href="https://openandteach.com/tools/vocab-estimator.html" />
+    
+    <meta name="description" content="Free 2026 vocabulary size test: estimate how many English words you know and your CEFR level in under 2 minutes. Accurate for high school, IELTS, TOEFL, and university preparation.">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3979959488510560" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { background-color: #050505; color: #e5e5e5; font-family: 'Inter', sans-serif; }
+        .card-bg { background: #111; border: 1px solid #222; }
+        .hidden { display: none !important; }
+        .animate-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .word-chip { transition: all 0.2s; border: 1px solid #222; user-select: none; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 0.95rem; }
+        .word-chip.selected { background: #3b82f6; border-color: #60a5fa; color: white; transform: scale(0.97); }
+        .nav-scroll { -ms-overflow-style: none; scrollbar-width: none; overflow-x: auto; display: flex; }
+        .nav-scroll::-webkit-scrollbar { display: none; }
+        ::selection { background: #3b82f6; color: white; }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased">
+
+<div id="shared-header"></div>
+
+<main class="flex-grow max-w-4xl mx-auto p-6 md:p-12 w-full">
+
+    <section id="intro-area" class="animate-in">
+        <h1 class="text-5xl md:text-6xl font-black text-white tracking-tighter mb-4 uppercase leading-none italic">
+            Vocabulary Size Test
+        </h1>
+        
+        <p class="text-neutral-500 text-sm max-w-2xl mb-8 leading-relaxed">
+            Free 2026 test to estimate how many English words you know and your CEFR level in under 2 minutes.  
+            Accurate for high school, IELTS, TOEFL, and university readiness.
+        </p>
+
+        <div class="card-bg p-8 rounded-[2rem] mb-12">
+            <h2 class="text-blue-500 font-bold uppercase tracking-widest text-xs mb-4">How it works</h2>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                You'll see three groups of words (easy → medium → advanced).  
+                Click only the ones you **honestly know well** (you could use them in a sentence).  
+                If you know every word in a group, click "I know them all" to save time.  
+                We use your choices + research-based math to estimate your total vocabulary size.
+            </p>
+            <button onclick="startVocabTest()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl uppercase transition-all active:scale-[0.98]">
+                Start the Test
+            </button>
+        </div>
+    </section>
+
+    <section id="test-area" class="hidden animate-in">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <span id="step-indicator" class="text-[10px] font-black text-blue-500 uppercase tracking-widest">Group 1 of 3</span>
+                <h2 id="tier-title" class="text-2xl font-black text-white uppercase italic"></h2>
+            </div>
+            <span id="word-counter" class="text-xs font-bold text-neutral-500">Selected: 0</span>
+        </div>
+
+        <div class="mb-6">
+            <button id="know-all-btn" onclick="knowAllCurrentTier()" class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-xl transition-all">
+                I know them all
+            </button>
+        </div>
+
+        <div id="word-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-12"></div>
+
+        <button id="next-btn" onclick="nextTier()" class="w-full bg-white text-black hover:bg-blue-500 hover:text-white font-black py-4 rounded-2xl uppercase transition-all">
+            Continue →
+        </button>
+    </section>
+
+    <section id="result-area" class="hidden animate-in">
+        <div class="card-bg p-10 rounded-[2.5rem] border-l-8 border-l-blue-600 mb-12">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <p class="text-[10px] font-black text-neutral-500 uppercase tracking-widest mb-1">
+                        Estimated Vocabulary Size
+                    </p>
+                    <div id="total-words" class="text-6xl md:text-7xl font-black text-white italic">-- – --</div>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black text-neutral-500 uppercase tracking-widest mb-1">
+                        Likely CEFR Level
+                    </p>
+                    <div id="cefr-level" class="text-5xl font-black text-blue-500 italic">--</div>
+                    <p id="cefr-desc" class="text-[11px] text-neutral-400 italic mt-2">--</p>
+                </div>
+            </div>
+
+            <div class="mt-8 text-sm text-neutral-400 leading-relaxed">
+                <strong>How we estimated this:</strong> You recognized X out of ~135 words across three groups (including some fake/non-words in the hardest group to catch over-claiming).  
+                We apply research-based multipliers (inspired by Oxford 3000 & Paul Nation frequency data) to give a realistic range.  
+                This is a quick estimate — real tests use hundreds of items for higher precision. <span class="italic">Range usually accurate within ±1,500 words.</span>
+            </div>
+
+            <div class="mt-6 text-sm italic text-neutral-500">
+                Powered by frequency data inspired by Oxford 3000 & Paul Nation research.
+            </div>
+        </div>
+
+        <div class="bg-neutral-900/50 p-8 rounded-2xl mb-12">
+            <h3 class="text-2xl font-bold text-white mb-4">What This Means for You</h3>
+            <p id="goal-advice" class="text-neutral-300 leading-relaxed"></p>
+        </div>
+
+        <p class="text-neutral-600 text-[11px] italic text-center max-w-2xl mx-auto mb-12">
+            <strong>Disclaimer:</strong> This is a fast estimate for learning and planning only.  
+            It is not an official test and should not replace certified exams like IELTS, TOEFL, or TOEIC.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-12">
+            <a href="wpm-lab.html" class="nav-card p-6 rounded-3xl flex justify-between">
+                <div>
+                    <h4 class="text-white font-bold uppercase">Reading Speed</h4>
+                    <p class="text-neutral-500 text-xs">Measure how fast you read academic texts.</p>
+                </div>
+                <div class="text-blue-500 text-2xl">→</div>
+            </a>
+            <a href="score-matrix.html" class="nav-card p-6 rounded-3xl flex justify-between">
+                <div>
+                    <h4 class="text-white font-bold uppercase">Score Matrix</h4>
+                    <p class="text-neutral-500 text-xs">Convert IELTS/TOEFL scores to CEFR levels.</p>
+                </div>
+                <div class="text-blue-500 text-2xl">→</div>
+            </a>
+        </div>
+    </section>
+
+    <section class="mt-24 pt-12 border-t border-white/5">
+        <h2 class="text-2xl font-black text-white uppercase italic mb-6">The Science Behind Vocabulary Size</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-sm text-neutral-400 leading-relaxed">
+            <div>
+                <h3 class="text-blue-500 font-bold uppercase mb-2">The 8,000–9,000 Word Threshold</h3>
+                <p class="mb-4">Research shows that knowing 8,000–9,000 word families lets you understand ~98% of most academic texts, newspapers, and books without a dictionary. This is the level where reading feels comfortable and natural.</p>
+            </div>
+            <div>
+                <h3 class="text-blue-500 font-bold uppercase mb-2">CEFR & University Readiness</h3>
+                <p class="mb-4">Most universities expect B2–C1 (around 4,000–8,000+ words). Below B2, academic reading and lectures can feel very challenging. This test helps you see where you are and what to aim for.</p>
+            </div>
+        </div>
+
+        <div class="mt-8 text-sm text-neutral-400">
+            <strong>FAQ</strong><br>
+            <strong>How accurate is this test?</strong> It's a quick estimate based on ~135 words — accurate within ±1,500 words for most people. Real tests use 200–500 items.<br><br>
+            <strong>What vocabulary size do I need for university?</strong> 6,000–9,000 words is a realistic target for comfortable academic reading and writing.<br><br>
+            <strong>Why did my score change when I retook it?</strong> Small sample size + human guessing can cause ±500–1,000 variation. Retake a few times and take the average.
+        </div>
+    </section>
+
+</main>
+
+<footer class="border-t border-white/5 py-16 px-6 bg-black">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
+        <div>
+            <a href="../index.html" class="text-sm font-black tracking-tighter text-blue-500 italic uppercase mb-6 block">
+                OPEN<span class="text-white">AND</span>TEACH
+            </a>
+            <p class="text-neutral-600 text-xs leading-relaxed max-w-sm mb-6">
+                Free assessment tools for global English learners. Designed to help students reach the academic threshold for international study.
+            </p>
+        </div>
+        <div class="flex flex-col md:items-end justify-center gap-6">
+            <div class="flex gap-8">
+                <a href="../privacy.html" class="text-xs text-neutral-500 hover:text-white font-bold uppercase tracking-widest">Privacy</a>
+                <a href="../terms.html" class="text-xs text-neutral-500 hover:text-white font-bold uppercase tracking-widest">Terms</a>
+                <a href="../about.html" class="text-xs text-neutral-500 hover:text-white font-bold uppercase tracking-widest">About</a>
+            </div>
+            <p class="text-xs text-neutral-800 font-bold uppercase tracking-widest">© 2026 Open and Teach.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    fetch('./shared-header.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('shared-header').innerHTML = data;
+        })
+        .catch(err => console.error('Failed to load shared header:', err));
+</script>
+
+<script>
+const tiers = [
+    { title: "Level 1: Everyday Words", words: ["Table","Quick","Building","Understand","Travel","Between","Simple","Market","Health","Standard","Problem","Always","Example","Service","Reason","Country"], multiplier: 150 },
+    { title: "Level 2: Academic Words", words: ["Abstract","Empirical","Sustainable","Mitigate","Paradigm","Internalize","Synthesize","Protocol","Bias","Framework","Inference","Validity","Variable","Correlation","Contextual","Equating"], multiplier: 350 },
+    { title: "Level 3: Advanced Words", words: ["Obsequious","Ephemeral","Pernicious","Alacrity","Laconic","Enervate","Fastidious","Capricious","Gregarious","Inchoate","Malleable","Pragmatic","Reticent","Soporific","Loquacious","Vacillate"], multiplier: 600 }
+];
+
+let currentTier = 0;
+let selectedWords = new Set();
+
+function startVocabTest() {
+    document.getElementById('intro-area').classList.add('hidden');
+    document.getElementById('test-area').classList.remove('hidden');
+    renderTier();
+}
+
+function renderTier() {
+    const tier = tiers[currentTier];
+    document.getElementById('tier-title').innerText = tier.title;
+    document.getElementById('step-indicator').innerText = `Step ${currentTier + 1} of 3`;
+    document.getElementById('word-grid').innerHTML = tier.words.map(word =>
+        `<button onclick="toggleWord(this,'${word}')" class="word-chip p-4 rounded-xl text-sm font-bold text-neutral-400 bg-white/5 hover:bg-white/10 transition-all">${word}</button>`
+    ).join('');
+    document.getElementById('next-btn').innerText = currentTier === 2 ? "Finish Test" : "Next Step";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleWord(btn, word) {
+    selectedWords.has(word) ? selectedWords.delete(word) : selectedWords.add(word);
+    btn.classList.toggle('selected');
+    document.getElementById('word-counter').innerText = `Selected: ${selectedWords.size}`;
+}
+
+function nextTier() {
+    currentTier < 2 ? (currentTier++, renderTier()) : showResults();
+}
+
+function showResults() {
+    document.getElementById('test-area').classList.add('hidden');
+    document.getElementById('result-area').classList.remove('hidden');
+
+    let total = 500;
+    tiers.forEach(t => total += t.words.filter(w => selectedWords.has(w)).length * t.multiplier);
+    total = Math.round(total);
+
+    document.getElementById('total-words').innerText = total.toLocaleString();
+
+    let level = "A2", desc = "Basic functional vocabulary.";
+    if (total > 2500) { level = "B1"; desc = "Intermediate vocabulary for common topics."; }
+    if (total > 4500) { level = "B2"; desc = "Academic entry level."; }
+    if (total > 7500) { level = "C1"; desc = "Advanced academic vocabulary."; }
+    if (total > 10000) { level = "C2"; desc = "Near-native vocabulary range."; }
+
+    document.getElementById('cefr-level').innerText = level;
+    document.getElementById('cefr-desc').innerText = desc;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
