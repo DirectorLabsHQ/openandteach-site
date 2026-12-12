@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /thanks.html
+Disallow: /lesson-engine.zip
+
+Sitemap: https://openandteach.com/sitemap.xml
